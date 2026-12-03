@@ -1,5 +1,6 @@
 package com.cybersoft.uniclub14.services.imp;
 
+import com.cybersoft.uniclub14.dto.ProductDTO;
 import com.cybersoft.uniclub14.entity.*;
 import com.cybersoft.uniclub14.exception.SaveDatabaseException;
 import com.cybersoft.uniclub14.repository.ProductRepository;
@@ -13,6 +14,8 @@ import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ProductServiceImp implements ProductService {
@@ -62,5 +65,10 @@ public class ProductServiceImp implements ProductService {
                 throw new SaveDatabaseException(e.getMessage());
             }
         }
+    }
+
+    @Override
+    public List<ProductDTO> getProducts() {
+        return productRepository.findAll().stream().map(ProductDTO::mapToDTO).toList();
     }
 }
